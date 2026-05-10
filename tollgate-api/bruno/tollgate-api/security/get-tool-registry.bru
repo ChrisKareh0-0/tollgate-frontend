@@ -1,0 +1,20 @@
+meta {
+  name: Get Tool Registry
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/admin/security/tools
+  body: none
+  auth: none
+}
+
+headers {
+  x-admin-key: {{adminKey}}
+}
+
+assert {
+  res.status: eq 200
+  res.body: isArray
+}

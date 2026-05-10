@@ -1,0 +1,21 @@
+meta {
+  name: Get Metrics Summary
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/admin/metrics/summary
+  body: none
+  auth: none
+}
+
+headers {
+  x-admin-key: {{adminKey}}
+}
+
+assert {
+  res.status: eq 200
+  res.body.tollgate_requests_total: gt 0
+  res.body.tollgate_client_count: gt 0
+}

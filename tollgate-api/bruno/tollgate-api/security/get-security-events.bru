@@ -1,0 +1,20 @@
+meta {
+  name: Get Security Events
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/admin/security/events
+  body: none
+  auth: none
+}
+
+headers {
+  x-admin-key: {{adminKey}}
+}
+
+assert {
+  res.status: eq 200
+  res.body.events: isArray
+}

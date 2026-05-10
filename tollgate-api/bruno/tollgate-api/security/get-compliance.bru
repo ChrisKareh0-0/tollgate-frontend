@@ -1,0 +1,22 @@
+meta {
+  name: Get Compliance Status
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{baseUrl}}/admin/security/compliance
+  body: none
+  auth: none
+}
+
+headers {
+  x-admin-key: {{adminKey}}
+}
+
+assert {
+  res.status: eq 200
+  res.body.euAiActDate: contains 2026-08-02
+  res.body.checklist: isArray
+  res.body.auditLog: isArray
+}

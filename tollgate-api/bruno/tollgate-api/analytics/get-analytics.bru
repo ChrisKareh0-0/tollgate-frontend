@@ -1,0 +1,21 @@
+meta {
+  name: Get Analytics Summary
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/admin/analytics
+  body: none
+  auth: none
+}
+
+headers {
+  x-admin-key: {{adminKey}}
+}
+
+assert {
+  res.status: eq 200
+  res.body.totalCalls: gt 0
+  res.body.totalCost: gt 0
+}

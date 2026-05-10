@@ -1,0 +1,20 @@
+meta {
+  name: Get Security Events - Blocked Only
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/admin/security/events?type=blocked&limit=10
+  body: none
+  auth: none
+}
+
+headers {
+  x-admin-key: {{adminKey}}
+}
+
+assert {
+  res.status: eq 200
+  res.body.events: isArray
+}

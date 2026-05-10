@@ -1,0 +1,20 @@
+meta {
+  name: Revoke Client
+  type: http
+  seq: 8
+}
+
+post {
+  url: {{baseUrl}}/admin/clients/c3/revoke
+  body: none
+  auth: none
+}
+
+headers {
+  x-admin-key: {{adminKey}}
+}
+
+assert {
+  res.status: eq 200
+  res.body.status: eq revoked
+}

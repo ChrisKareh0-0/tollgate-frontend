@@ -1,0 +1,20 @@
+meta {
+  name: Get Tool Registry - DESTRUCTIVE only
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/admin/security/tools?classification=DESTRUCTIVE
+  body: none
+  auth: none
+}
+
+headers {
+  x-admin-key: {{adminKey}}
+}
+
+assert {
+  res.status: eq 200
+  res.body: isArray
+}

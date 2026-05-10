@@ -1,0 +1,19 @@
+meta {
+  name: Restore Client
+  type: http
+  seq: 9
+}
+
+post {
+  url: {{baseUrl}}/admin/clients/c5/restore
+  body: none
+  auth: none
+}
+
+headers {
+  x-admin-key: {{adminKey}}
+}
+
+assert {
+  res.status: eq 200
+}

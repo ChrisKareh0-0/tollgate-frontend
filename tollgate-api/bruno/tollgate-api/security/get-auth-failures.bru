@@ -1,0 +1,21 @@
+meta {
+  name: Get Auth Failures (24h)
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/admin/security/auth-failures
+  body: none
+  auth: none
+}
+
+headers {
+  x-admin-key: {{adminKey}}
+}
+
+assert {
+  res.status: eq 200
+  res.body.windowHours: eq 24
+  res.body.timeSeries: isArray
+}

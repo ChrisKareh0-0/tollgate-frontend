@@ -1,0 +1,20 @@
+meta {
+  name: Export Security Events (CSV)
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/admin/security/events/export
+  body: none
+  auth: none
+}
+
+headers {
+  x-admin-key: {{adminKey}}
+}
+
+assert {
+  res.status: eq 200
+  res.headers.content-type: contains text/csv
+}

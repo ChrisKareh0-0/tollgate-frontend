@@ -1,0 +1,30 @@
+meta {
+  name: Create Client
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/admin/clients
+  body: json
+  auth: none
+}
+
+headers {
+  x-admin-key: {{adminKey}}
+  Content-Type: application/json
+}
+
+body:json {
+  {
+    "name": "my-new-client",
+    "initialBalance": 100
+  }
+}
+
+assert {
+  res.status: eq 201
+  res.body.name: eq my-new-client
+  res.body.balance: eq 100
+  res.body.status: eq active
+}

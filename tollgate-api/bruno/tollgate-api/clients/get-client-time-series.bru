@@ -1,0 +1,20 @@
+meta {
+  name: Get Client Time Series
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/admin/clients/c1/time-series?days=14
+  body: none
+  auth: none
+}
+
+headers {
+  x-admin-key: {{adminKey}}
+}
+
+assert {
+  res.status: eq 200
+  res.body: isArray
+}

@@ -1,0 +1,21 @@
+meta {
+  name: Get Latency Summary
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/admin/latency
+  body: none
+  auth: none
+}
+
+headers {
+  x-admin-key: {{adminKey}}
+}
+
+assert {
+  res.status: eq 200
+  res.body.p50: lte res.body.p95
+  res.body.p95: lte res.body.p99
+}

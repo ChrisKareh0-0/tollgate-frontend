@@ -1,0 +1,20 @@
+meta {
+  name: Get Balance History
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/admin/clients/c1/balance-history
+  body: none
+  auth: none
+}
+
+headers {
+  x-admin-key: {{adminKey}}
+}
+
+assert {
+  res.status: eq 200
+  res.body: isArray
+}

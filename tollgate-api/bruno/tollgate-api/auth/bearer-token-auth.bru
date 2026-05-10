@@ -1,0 +1,20 @@
+meta {
+  name: Auth via Bearer Token
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/admin/clients
+  body: none
+  auth: none
+}
+
+headers {
+  Authorization: Bearer {{adminKey}}
+}
+
+assert {
+  res.status: eq 200
+  res.body: isArray
+}

@@ -1,0 +1,21 @@
+meta {
+  name: Get Client by ID
+  type: http
+  seq: 2
+}
+
+get {
+  url: {{baseUrl}}/admin/clients/c1
+  body: none
+  auth: none
+}
+
+headers {
+  x-admin-key: {{adminKey}}
+}
+
+assert {
+  res.status: eq 200
+  res.body.id: eq c1
+  res.body.name: eq prod-backend-svc
+}
